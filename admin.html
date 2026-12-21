@@ -52,3 +52,54 @@
   <script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
+<div id="ajwa-img-studio" style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#fff;margin:16px 0">
+  <input type="file" id="ajwaImgInput" accept="image/*" />
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+    <button type="button" id="btnRemoveBg">إزالة الخلفية</button>
+    <button type="button" id="btnRotate">تدوير 90°</button>
+    <label>عتبة القص: <input type="range" id="bgThreshold" min="10" max="120" value="38" /></label>
+    <button type="button" id="btnApplyImg">اعتماد الصورة</button>
+  </div>
+  <canvas id="ajwaCanvas" width="600" height="400" style="max-width:100%;border:1px dashed #94a3b8;background:repeating-conic-gradient(#e2e8f0 0% 25%, #fff 0% 50%) 50% / 16px 16px"></canvas>
+</div>
+<script>
+const ajwaInput = document.getElementById('ajwaImgInput');
+const ajwaCanvas = document.getElementById('ajwaCanvas');
+const ajwaCtx = ajwaCanvas.getContext('2d', { willReadFrequently: true });
+let angle = 0, loadedImg = null;
+function draw() {
+  if (!loadedImg) return;
+  ajwaCanvas.width = angle % 180 === 0 ? loadedImg.width : loadedImg.height;
+  ajwaCanvas.height = angle % 180 === 0 ? loadedImg.height : loadedImg.width;
+  ajwaCtx.save();
+  ajwaCtx.translate(ajwaCanvas.width / 2, ajwaCanvas.height / 2);
+  ajwaCtx.rotate((angle * Math.PI) / 180);
+  ajwaCtx.drawImage(loadedImg, -loadedImg.width / 2, -loadedImg.height / 2);
+  ajwaCtx.restore();
+}
+ajwaInput?.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = new Image();
+  img.onload = () => { loadedImg = img; angle = 0; draw(); };
+  img.src = URL.createObjectURL(file);
+});
+document.getElementById('btnRotate')?.addEventListener('click', () => { angle = (angle + 90) % 360; draw(); });
+document.getElementById('btnRemoveBg')?.addEventListener('click', () => {
+  if (!loadedImg) return;
+  const tol = Number(document.getElementById('bgThreshold').value);
+  const imgData = ajwaCtx.getImageData(0, 0, ajwaCanvas.width, ajwaCanvas.height);
+  const d = imgData.data;
+  const bgR = d[0], bgG = d[1], bgB = d[2];
+  for (let i = 0; i < d.length; i += 4) {
+    const dist = Math.hypot(d[i] - bgR, d[i + 1] - bgG, d[i + 2] - bgB);
+    if (dist < tol) d[i + 3] = 0;
+  }
+  ajwaCtx.putImageData(imgData, 0, 0);
+});
+document.getElementById('btnApplyImg')?.addEventListener('click', () => {
+  const dataUrl = ajwaCanvas.toDataURL('image/png');
+  localStorage.setItem('ajwa_edited_image', dataUrl);
+  document.dispatchEvent(new CustomEvent('ajwa:image-saved', { detail: dataUrl }));
+});
+</script>

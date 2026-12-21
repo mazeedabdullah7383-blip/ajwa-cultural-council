@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجلس أجواء الثقافي</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#080c14" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="glow"></div>
+  <header class="topbar glass wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">أج</span>
+      <div>
+        <strong>مجلس أجواء الثقافي</strong>
+        <div class="muted">منصة الفكر والأدب والأرشيف</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a class="active" href="index.html">الرئيسية</a>
+      <a href="council.html">المجلس</a>
+      <a href="admin.html">لوحة النشر</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero glass">
+      <h1>واجهة المجلس الثقافي — جاهزة للتوسع والنشر المشترك</h1>
+      <p>تصفح المقالات والندوات والنصوص الأدبية مع بحث فوري وتصفية سريعة.</p>
+      <div class="stats">
+        <div class="stat"><strong id="statTotal">0</strong><span class="muted">إجمالي المواد</span></div>
+        <div class="stat"><strong id="statArticles">0</strong><span class="muted">مقالات</span></div>
+        <div class="stat"><strong id="statEvents">0</strong><span class="muted">ندوات</span></div>
+        <div class="stat"><strong id="statLit">0</strong><span class="muted">أدب</span></div>
+      </div>
+    </section>
+    <section class="toolbar glass">
+      <input id="searchInput" class="search" type="search" placeholder="ابحث بالعنوان أو الكاتب..." />
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">الكل</button>
+        <button class="chip" data-cat="مقالات">مقالات</button>
+        <button class="chip" data-cat="ندوات">ندوات</button>
+        <button class="chip" data-cat="أدب">أدب</button>
+      </div>
+    </section>
+    <section id="postsGrid" class="grid"></section>
+  </main>
+  <script type="module" src="assets/js/app.js"></script>
+  <script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>

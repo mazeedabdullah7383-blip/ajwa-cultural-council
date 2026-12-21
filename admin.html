@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة النشر — أجواء</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#080c14" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="glow"></div>
+  <header class="topbar glass wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">أج</span>
+      <strong>لوحة النشر المشتركة</strong>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="council.html">المجلس</a>
+      <a class="active" href="admin.html">لوحة النشر</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="panel glass">
+      <h2>إضافة / تعديل مادة (محلي الآن — جاهز لـ Supabase)</h2>
+      <form id="postForm" class="grid">
+        <input type="hidden" name="id" />
+        <input name="title" required placeholder="عنوان المادة" />
+        <input name="author" required placeholder="اسم الكاتب أو اللجنة" />
+        <select name="category">
+          <option value="مقالات">مقالات</option>
+          <option value="ندوات">ندوات</option>
+          <option value="أدب">أدب</option>
+        </select>
+        <input name="summary" required placeholder="ملخص قصير" />
+        <textarea name="body" rows="5" required placeholder="النص الكامل للمادة..."></textarea>
+        <div class="row">
+          <button type="submit" class="btn primary">حفظ</button>
+          <button type="button" id="resetBtn" class="btn">تفريغ</button>
+          <button type="button" id="exportBtn" class="btn">تصدير JSON</button>
+        </div>
+      </form>
+      <p id="msg" class="muted"></p>
+    </section>
+    <section class="panel glass">
+      <h2>إدارة المواد الحالية</h2>
+      <div id="manageList" class="grid"></div>
+    </section>
+  </main>
+  <script type="module" src="assets/js/admin.js"></script>
+  <script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>

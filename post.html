@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قراءة المادة — مجلس أجواء</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#080c14" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="glow"></div>
+  <header class="topbar glass wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">أج</span>
+      <strong>مجلس أجواء الثقافي</strong>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="council.html">المجلس</a>
+      <a href="admin.html">لوحة النشر</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <article id="articleBox" class="panel glass">
+      <p class="muted">جاري تحميل المادة...</p>
+    </article>
+  </main>
+  <script type="module" src="assets/js/post.js"></script>
+  <script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>

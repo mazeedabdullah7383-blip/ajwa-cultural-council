@@ -11,6 +11,7 @@
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

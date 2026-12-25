@@ -1,0 +1,19 @@
+# الاعتماديات والبناء
+node_modules/
+.next/
+out/
+build/
+
+# متغيرات البيئة والأسرار: لا ترفعها أبداً
+.env
+.env*.local
+
+# ملفات النظام والمحررات
+.DS_Store
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+
+# ملفات TypeScript الناتجة
+*.tsbuildinfo
